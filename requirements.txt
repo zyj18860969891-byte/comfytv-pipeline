@@ -1,0 +1,16 @@
+# ComfyTV pipeline — runtime deps (server side, /root)
+# 说明：ComfyUI 自身依赖已由镜像提供，这里只列流水线额外依赖
+numpy>=2.0
+opencv-python-headless==4.11.0.86
+mediapipe>=0.10.20
+modelscope>=1.18
+Pillow>=10.0
+requests>=2.31
+tqdm>=4.66
+
+# LatentSync 侧（建议独立 venv；或使用镜像内已装环境）
+# diffusers>=0.32
+# transformers>=4.46
+# insightface>=0.7.3
+# onnxruntime-gpu>=1.18
+# scikit-image>=0.24

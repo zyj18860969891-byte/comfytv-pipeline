@@ -1,0 +1,24 @@
+subject_definitions:
+<Product> the wall ornament from <Picture 2>: round centre with the character 福, gold frame with 富 贵 平 安 at the four corners, red Chinese knot on top, long red tassels below.
+<Scene> a short bright apartment entry corridor about three metres long. Only TWO door frames exist: one OPEN doorway on the left wall with a dark-wood frame, and ONE closed dark-wood door on the right wall. NO other doors. Plain white plaster walls, pale grey matte floor tiles, two warm recessed ceiling spot lights. At the far end a flat plain white end wall where the ornament hangs.
+<Picture 2> product reference. <Video 1> camera motion and framing reference.
+
+summary:
+[reference generation] An empty 13.3-second vertical clip of <Scene> with NO people anywhere in the frame. Only the corridor and the fixed wall ornament are visible. The camera dollies slowly and straight forward along the corridor axis toward the end wall, ending in a close view of the ornament.
+
+retention_analysis:
+<Product>: fully_preserved - identical to <Picture 2>; characters 福 富 贵 平 安 sharp and legible; exactly one ornament.
+<Scene>: fully_preserved - exactly two doors, white walls, pale grey floor tiles, warm ceiling spot lights.
+<Video 1>: fully_preserved - camera dolly and framing.
+
+detailed_description:
+realistic vertical interior video shot on a phone, warm indoor lighting, clean commercial colour grading. Empty scene: no people, no hands, no arms, no animals.
+[Shot 1] (0.0s-6.2s) A medium-wide view down the empty corridor. Exactly two door frames are visible: one open doorway on the left, one closed dark door on the right. The ornament hangs on the white end wall with its centre at about 50 percent of the frame width; the camera dollies straight forward and the ornament grows from about 25 to about 40 percent of the frame width.
+[Shot 2] (6.2s-13.3s) The camera continues forward until the ornament fills the frame close up: the 福 character in the centre, the gold 富 贵 平 安 frame, the red knot on top, the long red tassels below.
+No duplicated ornaments. No on-screen text.
+
+overall_soundscape:
+quiet indoor room tone.
+
+non_diegetic_music:
+a warm Chinese New Year instrumental bed, kept low.

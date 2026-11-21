@@ -1,0 +1,97 @@
+{
+  "version": 1,
+  "name": "elder_fu_hanging",
+  "source": "/root/ComfyUI/input/对联对标素材/奶香柚子的抖音7 - 抖音.mp4",
+  "fps": 24,
+  "person": "model_ref.png",
+  "product": "product_set3.png",
+  "product_ref_size": "max",
+  "plate": {
+    "enabled": true,
+    "source_video": "/root/plate2_raw.mp4",
+    "prompt": "prompts/plate.txt",
+    "depth": "/root/ComfyUI/input/depth_v10_ext_av.mp4",
+    "duration": 13.3,
+    "first_frames": [
+      0.0,
+      6.2,
+      13.3
+    ]
+  },
+  "shots": [
+    {
+      "id": 1,
+      "start": 0.0,
+      "end": 6.2,
+      "depth": "/root/ComfyUI/input/depth_v10_ext.mp4",
+      "anchor": "plate",
+      "anchor_time": 0.0,
+      "prompt": "prompts/shot1.txt",
+      "refs": [
+        "person",
+        "product"
+      ],
+      "head_trim": 0.0
+    },
+    {
+      "id": 2,
+      "start": 6.2,
+      "end": 7.6,
+      "depth": "/root/ComfyUI/input/depth_v10_ext.mp4",
+      "anchor": "image:chain",
+      "prompt": "prompts/shot2.txt",
+      "refs": [
+        "person",
+        "product"
+      ],
+      "head_trim": 0.25
+    },
+    {
+      "id": 3,
+      "start": 7.6,
+      "end": 13.3,
+      "depth": "/root/ComfyUI/input/depth_v10_ext.mp4",
+      "anchor": "image:chain",
+      "prompt": "prompts/shot3.txt",
+      "refs": [
+        "person",
+        "product"
+      ],
+      "head_trim": 0.25
+    }
+  ],
+  "audio": "/root/vo_elder_final.m4a",
+  "lipsync": {
+    "enabled": true,
+    "latentsync_dir": "/root/LatentSync",
+    "steps": 20,
+    "guidance_scale": 1.5,
+    "max_bad_gap": 0.3,
+    "tail_margin": 0.15
+  },
+  "upscale": {
+    "enabled": true,
+    "method": "esrgan",
+    "script": "/root/esrgan_video.py",
+    "out_dir": "/root/ComfyUI/output"
+  },
+  "captions": {
+    "enabled": false,
+    "texts_file": "/root/comfytv/captions.json",
+    "draft_name": "老人版_auto_字幕"
+  },
+  "delivery": {
+    "render_mode": "auto",
+    "flags": {
+      "needs_editable": false,
+      "needs_effects": false,
+      "needs_manual_subs": false,
+      "batch": false,
+      "want_preview": true
+    },
+    "bgm": "",
+    "sfx": "",
+    "lut": "",
+    "template": "福字挂饰卖点"
+  }
+}

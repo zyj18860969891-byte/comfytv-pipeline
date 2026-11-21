@@ -1,0 +1,14 @@
+# 场景块（所有镜头共用，保证跨镜头一致性）
+# 用法：把本文件内容拼到每个镜头提示词开头的 subject_definitions / <Scene> 中
+
+subject_definitions:
+<Product> the wall ornament from <Picture 2>: round centre with the character 福, gold frame with 富 贵 平 安 at the four corners, red Chinese knot on top, long red tassels below.
+<Scene> a short bright apartment entry corridor about three metres long. Only TWO door frames exist: one OPEN doorway on the left wall with a dark-wood frame, and ONE closed dark-wood door on the right wall. NO other doors. Plain white plaster walls, pale grey matte floor tiles, two warm recessed ceiling spot lights. At the far end a flat plain white end wall where the ornament hangs.
+
+retention_analysis:
+<Product>: fully_preserved - identical to <Picture 2>; 福 富 贵 平 安 sharp and legible; exactly one ornament.
+<Scene>: fully_preserved - exactly two doors (one open on the left, one closed on the right), white walls, pale grey floor, warm ceiling lights.
+
+# 相机规则（每个镜头都要写）
+# IMPORTANT CAMERA RULE: the camera is locked on a tripod. It does not move, does not zoom,
+# does not pan and does not reframe at any moment of this clip.

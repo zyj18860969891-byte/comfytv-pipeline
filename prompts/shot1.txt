@@ -1,0 +1,22 @@
+subject_definitions:
+<P1> is the elderly East Asian man from <Picture 1>: about seventy-five years old, black beret, thick white eyebrows, deep wrinkles, sun-weathered skin, dark navy traditional Chinese jacket with frog buttons.
+<Product> the wall ornament from <Picture 2>: round centre with the character 福, gold frame with 富 贵 平 安, red Chinese knot on top, long red tassels below.
+<Scene> exactly the room of the first frame of <Video 1>: short bright corridor, white plaster walls, pale grey floor tiles, warm ceiling spot lights, ornament fixed on the white end wall.
+
+summary:
+[reference generation] A 6.2-second vertical clip. <P1> walks in from the right side of the corridor, approaches the fixed ornament and strokes its lower tassels.
+
+retention_analysis:
+<P1>: fully_preserved - the only person in the video is <P1>; never the man from the reference video.
+<Product>: fully_preserved - identical to <Picture 2>, exactly one, same position as in the first frame.
+<Scene>: fully_preserved - same walls, same two door frames, same floor, same warm ceiling lights.
+
+detailed_description:
+realistic vertical lifestyle video shot on a phone indoors, warm interior lighting.
+The ornament is fixed on the white end wall and its centre stays at about 50 percent of the frame width. <P1> walks in slowly from the right edge, stops about 15 to 20 percent of the frame width to the right of the ornament centre, raises his right hand and strokes the lower red tassels twice, calm and confident expression. The camera stays steady with a very slow push forward and never pans. Only one person and one ornament. No on-screen text.
+
+overall_soundscape:
+quiet indoor room tone, soft footsteps on tiles, light fabric rustle.
+
+non_diegetic_music:
+a warm Chinese New Year instrumental bed kept low.

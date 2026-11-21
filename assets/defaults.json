@@ -1,0 +1,16 @@
+{
+  "_comment": "缺省资产：shots.json 未指定时自动回退到这里",
+  "person": "elder_default",
+  "product": "fu_hanging",
+  "scene": "corridor_fu",
+  "voice": "elder_vo_final",
+  "captions": "default_fu",
+  "voice_engine": {
+    "mode": "clone",
+    "tts_voice": "zh-CN-YunxiNeural",
+    "clone_ref_audio": "/root/comfytv/assets/voice/elder_ref.wav",
+    "clone_ref_text": "这家一看就有高人指点过，整体装修是中式大气的，大白墙太空了，挂个福字盘结挂饰，红盘结工艺，福运满满，一进门就喜庆。",
+    "clone_speed": 0.88,
+    "target_duration": 13.3
+  }
+}

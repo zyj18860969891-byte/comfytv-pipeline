@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+work/
+*.mp4
+*.m4a
+*.wav
+!prompts/*.txt
+models/
+output/
+
+assets/person/*.png
+assets/product/*.png
+assets/voice/*.m4a
+assets/voice/*.wav
+assets/scene/**/*.mp4

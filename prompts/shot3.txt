@@ -1,0 +1,23 @@
+subject_definitions:
+<P1> is the elderly East Asian man from <Picture 1>: about seventy-five years old, black beret, thick white eyebrows, deep wrinkles, sun-weathered skin, dark navy traditional Chinese jacket with frog buttons.
+<Product> the wall ornament from <Picture 2>: round centre with the character 福, gold frame with 富 贵 平 安, red Chinese knot on top, long red tassels below.
+<Scene> exactly the room shown in the first frame of <Video 1>.
+
+summary:
+[reference generation] A 5.4-second vertical clip that continues the action of the first frame. The camera is locked. <P1> keeps talking to the camera.
+
+retention_analysis:
+<P1>: fully_preserved - the only person is <P1>.
+<Product>: fully_preserved - identical to <Picture 2>, exactly one, same size and position as in the first frame.
+<Scene>: fully_preserved - identical to the first frame.
+
+detailed_description:
+realistic vertical lifestyle video shot on a phone indoors, warm interior lighting, clean commercial colour grading.
+IMPORTANT CAMERA RULE: the camera never moves, never zooms, never pans and never reframes. The framing of the first frame is kept identical for the whole clip; the ornament keeps exactly the same size and position.
+<P1> keeps his position in the foreground and continues speaking directly to the camera with slow open-hand gestures, friendly and confident expression, natural blinking and natural lip movement. Only one person and one ornament. No on-screen text.
+
+overall_soundscape:
+quiet indoor room tone.
+
+non_diegetic_music:
+a warm Chinese New Year instrumental bed kept low.

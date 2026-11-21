@@ -1,0 +1,47 @@
+{
+  "_comment": "资产索引：Web 面板下拉框从此读取；新增资产请追加条目",
+  "person": {
+    "elder_default": {
+      "file": "/root/comfytv/assets/person/elder_default.png",
+      "label": "老人（贝雷帽·深色棉袄）",
+      "created": "2026-11-20"
+    }
+  },
+  "product": {
+    "fu_hanging": {
+      "file": "/root/comfytv/assets/product/fu_hanging.png",
+      "label": "福字盘结挂饰（富贵平安）",
+      "created": "2026-11-20"
+    },
+    "duilian_set": {
+      "file": "",
+      "label": "对联套装（待上传）",
+      "created": ""
+    }
+  },
+  "scene": {
+    "corridor_fu": {
+      "dir": "/root/comfytv/assets/scene/corridor_fu",
+      "plate_video": "/root/plate2_raw.mp4",
+      "depth_video": "/root/ComfyUI/input/depth_v10_ext.mp4",
+      "plate_prompt": "prompts/plate.txt",
+      "label": "白墙走廊·福字挂饰位（2 扇门）",
+      "created": "2026-11-20"
+    }
+  },
+  "voice": {
+    "elder_vo_final": {
+      "file": "/root/vo_elder_final.m4a",
+      "label": "老人克隆音·13.3s（卖点稿）",
+      "text": "这家一看就有高人指点过，整体装修是中式大气的，大白墙太空了，挂个福字盘结挂饰，红盘结工艺，福运满满，一进门就喜庆。",
+      "duration": 13.3
+    }
+  },
+  "captions": {
+    "default_fu": {
+      "file": "/root/comfytv/assets/captions/default_fu.json",
+      "label": "福字盘结·7 条卖点字幕",
+      "count": 7
+    }
+  }
+}
