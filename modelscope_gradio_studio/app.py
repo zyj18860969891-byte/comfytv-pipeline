@@ -397,12 +397,16 @@ def build_ui():
                         "本工具仅用于合规的原创与二创生产。"
                     )
 
-        # ---------- 访问码入口 ----------
-        gr.Markdown("---\n## 🔐 授权使用（已有访问码）")
-        with gr.Row():
-            code_box = gr.Textbox(label="访问码", placeholder="例如 CF-XXXX-XXXX", type="password")
-            verify_btn = gr.Button("验证访问码并进入生成面板", variant="primary")
-        auth_msg = gr.Markdown("输入访问码后，下方生成面板才会显示并连接 AutoDL 后台。")
+        # ---------- 访问码入口（未配置后台时对外隐藏，避免公开访客看到测试入口） ----------
+        has_backend = _configured()
+        with gr.Column(visible=has_backend):
+            gr.Markdown("---\n## 🔐 授权使用（已有访问码）")
+            with gr.Row():
+                code_box = gr.Textbox(label="访问码", placeholder="例如 CF-XXXX-XXXX", type="password")
+                verify_btn = gr.Button("验证访问码并进入生成面板", variant="primary")
+            auth_msg = gr.Markdown("输入访问码后，下方生成面板才会显示并连接 AutoDL 后台。")
+        if not has_backend:
+            gr.Markdown("> 🔒 在线生成暂未开放，如需真实使用完整服务请私信作者。")
         state_sid = gr.State("")
         state_job = gr.State("")
 
