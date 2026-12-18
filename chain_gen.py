@@ -111,6 +111,14 @@ def make_depth_segment(cfg, shot, audio, out_av):
     """切深度段 + 对应音频段，合成带音轨的驱动视频"""
     dur = shot["end"] - shot["start"]
     depth = shot["_depth"]
+    if not os.path.isabs(depth):
+        cand = os.path.join(COMFY_INPUT, depth)
+        if os.path.exists(cand):
+            depth = cand
+        else:
+            cand2 = os.path.join(os.path.dirname(os.path.abspath(cfg.get("_config_path", "."))), depth)
+            if os.path.exists(cand2):
+                depth = cand2
     sh(["ffmpeg", "-y", "-hide_banner", "-loglevel", "error",
         "-ss", str(shot["start"]), "-t", str(dur), "-i", depth,
         "-ss", str(shot["start"]), "-t", str(dur), "-i", audio,
@@ -141,6 +149,7 @@ def main():
     a = ap.parse_args()
 
     cfg = json.load(open(a.config, encoding="utf-8"))
+    cfg["_config_path"] = os.path.abspath(a.config)
     root = os.path.dirname(os.path.abspath(a.config))
     os.makedirs(WORK, exist_ok=True)
     out_dir = os.path.join(WORK, "shots")
@@ -152,10 +161,19 @@ def main():
     fps = cfg.get("fps", 24)
 
     # 先确保 person/product 在 comfy input
-    for name in (person, product):
+    for kind, name in (("person", person), ("product", product)):
         p = os.path.join(COMFY_INPUT, name)
         if not os.path.exists(p):
-            print("⚠️ 缺少输入图:", p)
+            src = ((cfg.get("resolved") or {}).get(kind) or {}).get("file")
+            if src and os.path.exists(src):
+                try:
+                    import shutil as _shutil
+                    _shutil.copy2(src, p)
+                    print("同步输入图:", src, "->", p)
+                except Exception as _e:
+                    print("⚠️ 同步输入图失败:", src, _e)
+            else:
+                print("⚠️ 缺少输入图:", p)
 
     plate_frames = {}
     if cfg.get("plate", {}).get("enabled"):

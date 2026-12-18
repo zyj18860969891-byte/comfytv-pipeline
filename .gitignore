@@ -7,9 +7,10 @@ work/
 !prompts/*.txt
 models/
 output/
+.env
+.env.*
+*.token
+.comfytv_token
+jobs/
+logs/
 
-assets/person/*.png
-assets/product/*.png
-assets/voice/*.m4a
-assets/voice/*.wav
-assets/scene/**/*.mp4

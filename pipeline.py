@@ -48,6 +48,20 @@ def main():
     run("resolve_assets.py", ["--config", a.config, "--out", resolved])
     rcfg = json.load(open(resolved, encoding="utf-8"))
 
+    # 0.5) 把解析出的人物/产品图片同步到 ComfyUI/input（支持任意资产/远程上传资产）
+    import shutil
+    _ci = os.environ.get("COMFY_INPUT", "/root/ComfyUI/input")
+    os.makedirs(_ci, exist_ok=True)
+    for _kind in ("person", "product"):
+        _fp = ((rcfg.get("resolved") or {}).get(_kind) or {}).get("file")
+        if _fp and os.path.exists(_fp):
+            _dst = os.path.join(_ci, os.path.basename(_fp))
+            try:
+                if not os.path.exists(_dst) or os.path.getmtime(_fp) > os.path.getmtime(_dst):
+                    shutil.copy2(_fp, _dst)
+            except Exception as _e:
+                print("⚠️ 同步输入图失败:", _kind, _fp, _e)
+
     # 1) 底板
     if "plate" not in skips and rcfg.get("plate", {}).get("enabled", True):
         run("make_plate.py", ["--config", resolved, "--mode", a.plate_mode])

@@ -117,10 +117,15 @@ def main():
 
     print("底板模式:", mode)
 
-    if mode in ("reuse", "real") and (src or source_ref):
-        video = src or source_ref
+    _has_video = bool((src and os.path.exists(src)) or (source_ref and os.path.exists(source_ref)))
+    if mode in ("reuse", "real") and not _has_video:
+        print("⚠️ reuse/real 找不到底板视频，回退 generate")
+        mode = "generate"
+
+    if mode in ("reuse", "real") and _has_video:
+        video = src if (src and os.path.exists(src)) else source_ref
         if mode == "real":
-            video = source_ref or src
+            video = source_ref if (source_ref and os.path.exists(source_ref)) else src
         target = os.path.join(WORK, "plate.mp4")
         sh(["ffmpeg", "-y", "-hide_banner", "-loglevel", "error",
             "-i", video, "-c:v", "libx264", "-crf", "16",
@@ -138,7 +143,9 @@ def main():
             prompt = os.path.join(root, prompt)
         depth = plate_cfg.get("depth", "")
         if not os.path.isabs(depth):
-            depth = os.path.join(root, depth)
+            c1 = os.path.join(COMFY_INPUT, depth)
+            c2 = os.path.join(root, depth)
+            depth = c1 if os.path.exists(c1) else c2
         dur = plate_cfg.get("duration", 13.3)
         product = cfg.get("product") or cfg.get("resolved", {}).get("product", {}).get("file")
         if product and os.path.sep in product:

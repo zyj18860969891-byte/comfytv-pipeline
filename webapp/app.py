@@ -151,8 +151,12 @@ def build_config(source, person, product, scene, voice, caps, plate_mode,
     base["source"] = source or base.get("source", "")
     base["assets"] = {"person": person, "product": product, "scene": scene}
     base["voice"] = voice
-    base["captions"]["texts_file"] = os.path.join(ASSETS, "captions", caps + ".json")
+    base["captions"]["asset"] = caps
+    base["captions"]["texts_file"] = os.path.join(ASSETS, "captions", caps + ".json") if caps else ""
     base["captions"]["enabled"] = bool(caps)
+    # 清掉示例里遗留的默认人物/产品/音频字段，让 resolve_assets 使用上面选择的资产
+    for k in ("person", "product", "audio"):
+        base.pop(k, None)
     base["delivery"] = {
         "render_mode": render_mode,
         "flags": {"needs_editable": bool(f_edit), "needs_effects": bool(f_fx),
@@ -166,7 +170,7 @@ def build_config(source, person, product, scene, voice, caps, plate_mode,
     return cfg_path, base
 
 
-def start_job(cfg_path, skip=""):
+def start_job(cfg_path, skip="", plate_mode=""):
     job_id = uuid.uuid4().hex[:8]
     log = os.path.join(WORK, "logs", job_id + ".log")
     os.makedirs(os.path.dirname(log), exist_ok=True)
@@ -176,6 +180,8 @@ def start_job(cfg_path, skip=""):
             cmd = [sys.executable, os.path.join(ROOT, "pipeline.py"), "--config", cfg_path]
             if skip:
                 cmd += ["--skip", skip]
+            if plate_mode:
+                cmd += ["--plate-mode", plate_mode]
             p = subprocess.Popen(cmd,
                                  stdout=f, stderr=subprocess.STDOUT)
             JOBS[job_id] = {"proc": p, "log": log, "start": time.time()}
@@ -203,7 +209,7 @@ def run_all(source, person, product, scene, voice, caps, plate_mode,
             render_mode, f_edit, f_fx, f_subs, skip_gen=False):
     cfg_path, _ = build_config(source, person, product, scene, voice, caps,
                                plate_mode, render_mode, f_edit, f_fx, f_subs)
-    job_id, log = start_job(cfg_path, "gen,plate,sync" if skip_gen else "")
+    job_id, log = start_job(cfg_path, "gen,plate,sync" if skip_gen else "", plate_mode=plate_mode)
     _plate_cn = {"auto": "自动判断", "reuse": "复用已有底板", "generate": "重新生成底板"}
     _mode_cn = {"cloud_final": "云端成片", "local_draft": "本地剪映工程", "both": "两者都要"}
     return ("已启动任务 %s\n配置: %s\n日志: %s\n交付方式: %s"

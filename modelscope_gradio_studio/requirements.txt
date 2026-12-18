@@ -1,0 +1,2 @@
+# 展示页只使用创空间自带的 Gradio SDK，无额外 Python 依赖
+requests>=2.31

@@ -1,0 +1,4 @@
+# AutoDL 远程 API 依赖（在 AutoDL GPU 实例上安装）
+fastapi>=0.110
+uvicorn[standard]>=0.29
+python-multipart>=0.0.9
